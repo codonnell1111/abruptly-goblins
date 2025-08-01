@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="magic-sparkles">
+  {% for i in range(60) %}
+    {% set left = range(0, 100)|random %}
+    {% set top = range(0, 300)|random %} {# up to 300% of viewport height #}
+    {% set delay = (loop.index0 * 0.3)|round(1) %}
+    {% set duration = range(8, 16)|random %}
+    {% set size = range(4, 8)|random %}
+    {% set color = ["#ffffff", "#ffeecc", "#ccffff", "#ffddff"]|random %}
+    <div class="sparkle"
+         style="
+           left: {{ left }}vw;
+           top: {{ top }}vh;
+           width: {{ size }}px;
+           height: {{ size }}px;
+           background: {{ color }};
+           animation-delay: {{ delay }}s;
+           animation-duration: {{ duration }}s;
+         "></div>
+  {% endfor %}
+</div>
+
+<div class="d-flex justify-content-center align-items-center flex-wrap gap-3 mb-4 title-logo-wrapper text-center">
+  <img src="/static/logo.png" alt="Goblin Right" class="goblin-logo">
+  <h1 class="display-4 m-0">Abruptly Goblins!</h1>
+  <img src="/static/logo.png" alt="Goblin Left" class="goblin-logo flipped">
+</div>
+
+<p class="text-center"><em>Gather, brave souls. Choose your night. The dice await...</em></p>
+
+<div class="container my-5">
+  <h1 class="mb-4">Add a New Gamer</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul class="flashes">
+        {% for category, message in messages %}
+          <li class="{{ category }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="POST" class="mb-5">
+    <div class="mb-3">
+      <label class="form-label">Name</label>
+      <input type="text" name="name" class="form-control" />
+    </div>
+    <div class="mb-3">
+    <label class="form-label">Available Days & Times:</label><br>
+        {% for day in ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] %}
+    <div class="form-check mb-2">
+      <input class="form-check-input day-checkbox" type="checkbox" name="availability" value="{{ day }}" id="check-{{ day }}">
+      <label class="form-check-label" for="check-{{ day }}">{{ day }}</label>
+
+      <select class="form-select mt-2 time-select d-none" name="time_{{ day }}">
+        <option value="">Choose a time</option>
+        <option>5:00PM</option>
+        <option>7:00PM</option>
+        <option>9:00PM</option>
+      </select>
+    </div>
+    {% endfor %}
+    </div>
+
+<script>
+  const checkboxes = document.querySelectorAll('.day-checkbox');
+  checkboxes.forEach(box => {
+    box.addEventListener('change', function() {
+      const timeSelect = this.parentElement.querySelector('.time-select');
+      timeSelect.classList.toggle('d-none', !this.checked);
+    });
+  });
+</script>
+
+    <button type="submit" class="btn btn-primary">Add Gamer</button>
+  </form>
+
+<!-- 🧠 Game Night Info -->
+{% if best_combo %}
+  <div class="gamer-card">
+    <h2 class="best-night">Best Game Night & Time: {{ best_combo }}</h2>
+    <h5>Attendees:</h5>
+    <ul>
+      {% for gamer in attending %}
+        <li>{{ gamer.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{% if second_combo %}
+  <div class="gamer-card">
+    <h2 class="second-night">Second Game Night & Time: {{ second_combo }}</h2>
+    <h5>Attendees:</h5>
+    <ul>
+      {% for gamer in attending_second %}
+        <li>{{ gamer.name }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<!-- 👥 Full List -->
+<div class="gamer-card">
+  <h3>All Gamers</h3>
+  <ul>
+    {% for g in gamers %}
+      <li>
+        <strong>{{ g.name }}</strong>
+        {% for day, time in g.availability.items() %}
+          <span class="badge bg-secondary day-badge">{{ day }} @ {{ time }}</span>
+        {% endfor %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+{% endblock %}

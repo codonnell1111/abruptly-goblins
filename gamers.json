@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Collin O'Donnell",
+    "availability": {
+      "Tuesday": "7:00PM",
+      "Thursday": "9:00PM",
+      "Friday": "5:00PM"
+    }
+  },
+  {
+    "name": "Adrienne Waldo",
+    "availability": {
+      "Tuesday": "5:00PM",
+      "Wednesday": "9:00PM",
+      "Friday": "5:00PM"
+    }
+  },
+  {
+    "name": "Dane Baumann",
+    "availability": {
+      "Wednesday": "7:00PM",
+      "Thursday": "9:00PM",
+      "Friday": "5:00PM"
+    }
+  },
+  {
+    "name": "Jen Masaro",
+    "availability": {
+      "Monday": "7:00PM",
+      "Thursday": "7:00PM",
+      "Friday": "5:00PM"
+    }
+  },
+  {
+    "name": "Kimberly Warner",
+    "availability": {
+      "Monday": "9:00PM",
+      "Tuesday": "9:00PM",
+      "Friday": "5:00PM"
+    }
+  },
+  {
+    "name": "Thomas Nelson",
+    "availability": {
+      "Tuesday": "5:00PM",
+      "Thursday": "7:00PM",
+      "Saturday": "9:00PM"
+    }
+  }
+]
